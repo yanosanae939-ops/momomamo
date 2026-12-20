@@ -28,6 +28,7 @@ var FILES = [
   "mode.js",
   "lock.js",
   "family-sync.js",
+  "settings-sync.js",
   "app.js",
   "fonts/fonts.css",
   "fonts/files/biz-udpgothic-japanese-400-normal.woff2",
