@@ -96,7 +96,9 @@
   function memoNote() {
     if (!ms) return;
     var app = !!Prefs;
-    var where = app ? L("このスマホに保存されます。", "Saved on this phone.") : L("この端末のブラウザにだけ保存されます。", "Saved only in this browser on this device.");
+    var shared = false; try { shared = !!localStorage.getItem("momomamo-family"); } catch (e) {}
+    var where = shared ? L("このスマホと、共有している家族のスマホに保存されます（暗号化して共有）。", "Saved on this phone and your family's phones (shared with encryption).")
+      : app ? L("このスマホに保存されます。", "Saved on this phone.") : L("この端末のブラウザにだけ保存されます。", "Saved only in this browser on this device.");
     if (memoSaved) ms.innerHTML = '<span class="saved">' + L("保存しました", "Saved") + "</span> " + where;
     else ms.textContent = where;
   }

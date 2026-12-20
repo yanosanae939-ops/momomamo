@@ -25,6 +25,7 @@ var FILES = [
   "kokoroe.js",
   "mode.js",
   "lock.js",
+  "family-sync.js",
   "app.js",
   "fonts/fonts.css",
   "fonts/files/biz-udpgothic-japanese-400-normal.woff2",

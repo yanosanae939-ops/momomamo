@@ -485,3 +485,8 @@ footer .credits li{margin:3px 0;line-height:1.6}
 [data-mode="disaster"] #outside{order:4}
 [data-mode="disaster"] #after{order:19}
 [data-mode="disaster"] nav a[href="#outside"]{order:5}
+/* 家族と共有 */
+.fs-box{margin-top:14px}
+.fs-points{margin:6px 0 10px;padding-left:1.2em;font-size:.88rem;line-height:1.6}
+.fs-link{width:100%;font:inherit;font-size:.8rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0}
+.fs-on{margin:0 0 4px}
