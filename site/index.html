@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="ももまも">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="style.css">
+<script>try{if(!localStorage.getItem('momomamo-auth')&&!/access_token=/.test(location.hash))document.documentElement.classList.add('auth-locked')}catch(e){}</script>
 </head>
 <body>
 
@@ -318,6 +319,7 @@
   <p class="foot-note">情報は市町村・岡山県・気象庁の公式発表が優先です。警報・注意報は気象庁の防災情報を自動で取得しています。緊急通報は 消防・救急 119／警察 110。</p>
   <p class="foot-note">このアプリの情報は、正確さに努めていますが、内容を保証するものではありません。気象庁・国土地理院・P2P地震情報も、情報の正確さを保証していません。避難の判断は、市町村・岡山県・気象庁の公式発表をもとにしてください。</p>
   <p class="foot-note"><a href="privacy.html">プライバシーポリシー・免責事項</a></p>
+  <p class="foot-note account" id="account" data-i18n-skip></p>
   <p class="foot-src">データの提供元</p>
   <ul class="credits">
     <li>警報・注意報：<a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer">気象庁</a>の防災情報を利用しています。</li>
@@ -361,6 +363,7 @@
 <script src="i18n.js"></script>
 <script src="momo.js"></script>
 <script src="munis.js"></script>
+<script src="auth.js"></script>
 <script src="warnings.js"></script>
 <script src="shelters-lib.js"></script>
 <script src="pack.js"></script>
@@ -372,6 +375,7 @@
 <script src="lock.js"></script>
 <script src="family-sync.js"></script>
 <div id="cityPick" class="city-pick" hidden data-i18n-skip></div>
+<div id="authGate" class="auth-gate" hidden data-i18n-skip></div>
 <script src="app.js"></script>
 <script>
 // オフラインで開けるようにする（サービスワーカー）

@@ -490,3 +490,22 @@ footer .credits li{margin:3px 0;line-height:1.6}
 .fs-points{margin:6px 0 10px;padding-left:1.2em;font-size:.88rem;line-height:1.6}
 .fs-link{width:100%;font:inherit;font-size:.8rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:6px 0}
 .fs-on{margin:0 0 4px}
+/* ログイン */
+html.auth-locked body>*:not(.auth-gate):not(script){display:none!important}
+html.auth-locked body{overflow:auto}
+.auth-gate{position:relative;z-index:80;min-height:100vh;background:var(--bg);display:grid;place-items:start center;padding:max(20px,env(safe-area-inset-top)) 14px 30px}
+.auth-gate[hidden]{display:none}
+.ag-card{width:100%;max-width:440px;background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 18px 16px}
+.ag-head{display:flex;gap:12px;align-items:center;margin:4px 0 8px}
+.ag-head .momo{flex:0 0 64px;width:64px;height:64px}
+.ag-logo{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.6rem;color:var(--head)}
+.ag-head p{margin:0;font-size:.85rem;color:var(--muted)}
+.ag-card h2{margin:10px 0 0;font-size:1.15rem}
+.ag-card h2::before,.ag-card h2::after{display:none}
+.ag-main{display:block;width:100%;margin-top:14px}
+.ag-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:6px 0 0}
+.ag-agree{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem;line-height:1.5}
+.ag-agree input{margin-top:3px;width:18px;height:18px}
+.ag-foot{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
+.account{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.account .lk-link{padding:0}

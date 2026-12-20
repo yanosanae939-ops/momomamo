@@ -17,6 +17,7 @@ var FILES = [
   "i18n.js",
   "momo.js",
   "munis.js",
+  "auth.js",
   "warnings.js",
   "shelters-lib.js",
   "pack.js",
