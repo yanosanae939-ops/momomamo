@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ももまも</title>
+<meta name="description" content="岡山県の子育て家族のための防災ノート。警報の確認、年齢別の持ち物チェック、子連れ避難の判断。電波がなくても読めます。">
+<meta name="theme-color" content="#c9336a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ももまも">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="wrap hero">
+  <div class="hero-text">
+    <a href="#modeBox" class="mode-pill" id="modePill" data-i18n-skip>平時モード</a>
+    <div class="city">OKAYAMA <span class="net on" id="net">オンライン</span></div>
+    <label for="langSel" class="sr-only">言語 / Language</label>
+    <select class="lang" id="langSel" data-i18n-skip>
+      <option value="ja" lang="ja">日本語</option>
+      <option value="en" lang="en">English</option>
+      <option value="zh" lang="zh-Hans">中文</option>
+      <option value="ko" lang="ko">한국어</option>
+      <option value="vi" lang="vi">Tiếng Việt</option>
+    </select>
+    <h1>もも<span>まも</span></h1>
+    <div class="sub">岡山県の子育て防災ノート</div>
+    <button type="button" class="city-btn" id="cityBtn" data-i18n-skip>岡山市 ▾</button>
+  </div>
+  <div class="hero-momo">
+    <p class="bubble">いっしょに<br>そなえよう！</p>
+    <span class="momo" data-face="cheer"></span>
+  </div>
+  <p class="hero-lead">小さな子どもがいる家族が、災害のときに「どこを見て、何をするか」をまとめました。電波がなくても読めます。</p>
+  <div class="tel" id="cityTel" data-i18n-skip>岡山市 危機管理室 <b>086-803-1082</b></div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#modeBox" class="nav-mode" id="navMode" data-i18n-skip>平時</a><a href="#warn">警報</a><a href="#pack">そなえパック</a><a href="#now">公式情報</a><a href="#hazard">ハザードマップ</a><a href="#hinan">避難場所</a><a href="#outside">外出先で</a><a href="#level">警戒レベル</a><a href="#judge">子連れ避難</a><a href="#prep">持ち物</a><a href="#useful">役立ったもの</a><a href="#lessons">岡山の教訓</a><a href="#nuclear">原発</a><a href="#offline">停電・圏外</a><a href="#safety">安否確認</a><a href="#memo">家族メモ</a><a href="#after">災害のあと</a>
+</div></nav>
+
+<main class="wrap">
+<div class="mode-box" id="modeBox" data-i18n-skip aria-live="polite"></div>
+
+<section id="warn">
+  <h2 id="warnTitle" data-dyn>岡山市の警報・注意報</h2>
+  <div class="warn-panel">
+    <div class="talk"><span class="momo" id="momoWarn" data-face="calm"></span><p class="bubble left" id="warnSay" data-dyn>気象庁の情報を見てくるね</p></div>
+    <div class="warn-head"><b>気象庁の発表</b><span class="warn-time" id="warnTime">まだ取得していません</span></div>
+    <div class="chips" id="warnChips"><span class="chip none" data-dyn>…</span></div>
+    <p class="warn-msg" id="warnMsg" data-dyn>アプリを開いたときと、開いている間は30分ごとに自動で更新します。</p>
+    <button type="button" class="btn" id="warnReload" data-dyn>今すぐ更新</button>
+  </div>
+  <p class="note">避難指示などの避難情報は市町村が出します。下の「公式情報」で確認してください。</p>
+</section>
+
+<section id="pack">
+  <h2>わが家のそなえパック</h2>
+  <p class="lead">近くの避難場所、地図、連絡先をこのスマホに保存します。保存したものは、電波がなくても見られます。</p>
+  <div class="pack-panel">
+    <div class="talk"><span class="momo" id="momoPack" data-face="smile"></span><p class="bubble left" id="packSay" data-dyn>…</p></div>
+    <div class="pack-tabs" id="packTabs" role="tablist" data-i18n-skip></div>
+    <div id="packBody" data-i18n-skip></div>
+    <div class="pack-actions">
+      <button type="button" class="btn" id="packNow" data-dyn>現在地で準備する</button>
+      <button type="button" class="btn sub" id="packHome" data-dyn>今いる場所を「自宅」に登録</button>
+      <button type="button" class="btn sub" id="packSchool" data-dyn>今いる場所を「保育園・学校」に登録</button>
+    </div>
+    <p class="note">位置と保存した情報は、このスマホの中だけに置きます。どこにも送りません。位置情報の利用を許可すると、アプリを開くたびに自動で更新します。</p>
+    <p class="note">避難場所：国土地理院「指定緊急避難場所データ」。地図：国土地理院の地理院タイル、洪水の浸水想定は「重ねるハザードマップ」。</p>
+  </div>
+  <div class="eew-box">
+    <p class="eew-status" id="eewStatus" data-dyn>…</p>
+    <p class="note">岡山県に緊急地震速報（警報）が出ると、画面が「地震モード」に切り替わり、保存した避難場所をすぐに出します。アプリを閉じているときは、スマホの緊急速報メールが鳴ったらアプリを開いてください。</p>
+    <button type="button" class="btn sub" id="quakeDrill">地震モードを試す（訓練）</button>
+  </div>
+</section>
+
+<section id="now">
+  <h2>公式情報<span class="online-only">（ネット接続が必要）</span></h2>
+  <div class="links" id="nowCity" data-i18n-skip style="margin-bottom:8px"></div>
+  <div class="links">
+    <a href="https://www.bousai.pref.okayama.jp/" target="_blank" rel="noopener noreferrer"><strong>おかやま防災ポータル</strong><small>岡山県の避難情報・気象・河川の情報</small></a>
+    <a href="https://www.jma-net.go.jp/okayama/" target="_blank" rel="noopener noreferrer"><strong>岡山地方気象台</strong><small>岡山県内の警報・注意報</small></a>
+    <a href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener noreferrer"><strong>キキクル（気象庁）</strong><small>土砂災害・浸水・洪水の危険度を地図で</small></a>
+    <a data-only-okayama href="https://www.city.okayama.jp/kurashi/0000011520.html" target="_blank" rel="noopener noreferrer"><strong>岡山市｜各種防災情報まとめ</strong><small>土砂災害警戒区域、岡山三川の浸水想定など</small></a>
+  </div>
+</section>
+
+<section id="hazard">
+  <h2>ハザードマップ</h2>
+  <p class="lead">岡山県の市町村を選ぶと、その市町村のハザードマップが開けます。</p>
+  <div class="hz-pick"><label for="hzCity">市町村</label><select id="hzCity" data-i18n-skip></select></div>
+  <div class="links" id="hzOut" data-i18n-skip></div>
+  <p class="note">市町村リスト：岡山県「市町村ハザードマップ」より。電波がないときは開けないので、自分の地域のマップは紙でも持っておきましょう。</p>
+</section>
+
+<section id="hinan">
+  <h2>避難場所は災害の種類で違います</h2>
+  <div id="hinanCity" data-i18n-skip></div>
+  <div class="callout">警報が出ても、避難場所がすぐ開くとは限りません。原則として、市町村が避難情報を出すときに開設されます。開設状況は市町村のホームページやハザードマップで確認できます。電波があるうちに、自分の避難先を下の「家族メモ」に書いておきましょう。</div>
+  <div class="city-tips" id="cityTips" data-i18n-skip></div>
+  <div class="links" style="margin-top:8px" data-only-okayama>
+    <a href="https://www.city.okayama.jp/kurashi/0000011959.html" target="_blank" rel="noopener noreferrer"><strong>岡山市｜避難する時の心得</strong><small>避難の前に読んでおきたいこと</small></a>
+  </div>
+</section>
+
+<section id="outside">
+  <h2>外出先で被災したら</h2>
+  <p class="lead">買い物やお迎えの途中など、家の外で大きな地震にあったときのために。</p>
+  <div class="box flow">
+    <div class="step"><i>1</i><p><b>あわてて動かない</b>すぐに歩いて帰ろうとすると、火事や建物の倒壊に巻き込まれるおそれがあります。道に人があふれると、救急車も通れません。まず安全な場所で、落ち着くのを待ちましょう</p></div>
+    <div class="step"><i>2</i><p><b>家族とは、決めた方法で連絡</b>電話はつながりにくくなります。171やメッセージなど、連絡の方法を前もっていくつか決めておきましょう</p></div>
+    <div class="step"><i>3</i><p><b>子どものお迎えルールを確かめておく</b>保育園・幼稚園・学校で、災害のときに子どもをどう引き渡すかを、ふだんから確認しておきましょう</p></div>
+    <div class="step"><i>4</i><p><b>歩いて帰るときは、安全を確かめてから</b>歩きやすい靴や水、モバイルバッテリーを、ふだんのバッグや職場に置いておくと安心です</p></div>
+  </div>
+  <div class="box out-box">
+    <h3>🏪 災害時帰宅支援ステーション</h3>
+    <p>歩いて帰る人のために、岡山県や市と協定を結んだコンビニや飲食店が、できる範囲で次のことをしてくれます。店の入口のステッカーが目印です。</p>
+    <ul><li>水道水の提供</li><li>トイレの使用</li><li>テレビ・ラジオなどからの情報の提供</li></ul>
+    <p class="note">岡山県と協定を結んでいる主なお店：ファミリーマート、セブン-イレブン、ローソン、デイリーヤマザキ、モスバーガー、CoCo壱番屋など。お店が被災しているときは、使えないことがあります。</p>
+  </div>
+  <div class="box out-box" data-only-okayama>
+    <h3>🏢 岡山市の一時避難場所</h3>
+    <p>外で被災したとき、混乱がおさまるまで待つことができる場所です（岡山市との協定）。施設の状況によって受け入れできないこともあるので、市のホームページなどで開いているか確かめてから向かってください。</p>
+    <p class="out-list">グレースタワー3／ANAクラウンプラザホテル岡山／ホテルグランヴィア岡山／イオンモール岡山／岡山コンベンションセンター／Heart Up World</p>
+  </div>
+  <div class="links" style="margin-top:8px">
+    <a href="https://www.city.okayama.jp/kurashi/0000012055.html" target="_blank" rel="noopener noreferrer"><strong>岡山市｜帰宅困難者対策について</strong><small>一時避難場所と帰宅支援ステーションの一覧</small></a>
+  </div>
+</section>
+
+<section id="level">
+  <h2>警戒レベルと取る行動</h2>
+  <p class="lead">乳幼児連れは移動に時間がかかります。レベル3を目安に、道が冠水する前に動き始めましょう。</p>
+  <div class="levels">
+    <div class="lv l5"><i>5</i><p><b>緊急安全確保</b>すでに災害が発生・切迫。命を守る行動を</p></div>
+    <div class="lv l4"><i>4</i><p><b>避難指示</b>危険な場所から全員避難</p></div>
+    <div class="lv l3"><i>3</i><p><b>高齢者等避難<em>子連れはここで</em></b>避難に時間がかかる人は避難を始める</p></div>
+    <div class="lv l2"><i>2</i><p><b>大雨・洪水注意報など</b>避難場所と経路を確認。持ち出し袋を玄関へ</p></div>
+    <div class="lv l1"><i>1</i><p><b>早期注意情報</b>最新の気象情報に注意</p></div>
+  </div>
+</section>
+
+<section id="judge">
+  <h2>子連れで避難する？ 家にいる？</h2>
+  <p class="lead">避難所へ行くことだけが避難ではありません。前もって家族で決めておきましょう。</p>
+  <div class="box flow">
+    <div class="step"><i>1</i><p><b>ハザードマップで自宅を確認</b>浸水の深さ、土砂災害警戒区域、地震のときの液状化の危険度を見る</p></div>
+    <div class="step"><i>2</i><p><b>危険な場所なら、早めに家を離れる</b>浸水しない親戚・友人の家、ホテルも避難先になります。車での移動は道が冠水する前に</p></div>
+    <div class="step"><i>3</i><p><b>冠水した道は歩かない</b>岡山の平野部は用水路が多く、水につかると道と用水路の境が見えません。間に合わなければ、家の2階など高い所へ</p></div>
+    <div class="step"><i>4</i><p><b>安全な場所なら「在宅避難」も選べる</b>浸水が浅く2階以上に逃げられる家なら、家にとどまる選択もあります。備蓄が頼りになります</p></div>
+    <div class="step"><i>5</i><p><b>避難所に行くなら</b>おむつ・ミルクなどは自分で持っていくつもりで。抱っこひもで両手をあけて移動</p></div>
+  </div>
+</section>
+
+<section id="after">
+  <h2>災害のあと（生活を立て直す）</h2>
+  <p class="lead">被災したあと、家と暮らしを立て直すまでには長い時間がかかります。あわてず、ひとつずつ進めましょう。</p>
+  <div class="box flow">
+    <div class="step"><i>1</i><p><b>まず安全を確かめる</b>壊れた家や浸水した家に入るときは、ガス・電気・建物の傾きに気をつけて。ブレーカーは切ったままにして、点検を受けてから使いましょう</p></div>
+    <div class="step"><i>2</i><p><b>片付ける前に、写真を撮る</b>家の外側を四方から、部屋ごとの被害、水につかった高さなどを撮っておきます。あとで支援を受けるときの大切な記録になります</p></div>
+    <div class="step"><i>3</i><p><b>罹災証明書を申請する</b>市町村が家の被害の程度を証明する書類です。多くの支援を受けるときに必要になります</p></div>
+    <div class="step"><i>4</i><p><b>受けられる支援を調べて申請する</b>支援には、罹災証明書をもとに受けられるものと、別に申し込みが必要なものがあります。分からないことは市町村の相談窓口へ</p></div>
+    <div class="step"><i>5</i><p><b>ひとりで抱えこまない</b>片付けは、社会福祉協議会の災害ボランティアセンターを通じて、ボランティアに手伝ってもらえることがあります</p></div>
+    <div class="step"><i>6</i><p><b>子どもの心にも目を向ける</b>災害のあと、子どもがいつもと違う様子を見せることがあります。眠れない、甘えが強い、怖がるなどが長く続くときは、ひとりで悩まず、かかりつけ医や相談窓口に相談しましょう</p></div>
+  </div>
+  <div class="links" style="margin-top:8px">
+    <a href="https://saigainetokayama.org/2024/02/earthquake-disaster-recovery-roadmap/" target="_blank" rel="noopener noreferrer"><strong>災害支援ネットワークおかやま｜復旧ロードマップ</strong><small>被災から生活再建までの道のりと、受けられる支援・相談先を図でまとめた資料（地震編）</small></a>
+  </div>
+</section>
+
+<div class="peace-sep" id="peaceSep"><h2>ふだんの備え</h2><p class="lead">落ち着いたら、次にそなえて見なおしましょう。</p></div>
+
+<section id="prep">
+  <h2>持ち物チェック</h2>
+  <p class="lead">子どもの年齢を選ぶと、必要なものが変わります。</p>
+  <div class="ages" role="group" aria-label="子どもの年齢">
+    <button type="button" id="age-baby" data-age="baby" aria-pressed="true">0〜1歳</button>
+    <button type="button" id="age-kid" data-age="kid" aria-pressed="false">1〜6歳</button>
+    <button type="button" id="age-school" data-age="school" aria-pressed="false">小学生</button>
+  </div>
+  <div class="box">
+    <div class="talk"><span class="momo" id="momoCheck" data-face="smile"></span><p class="bubble left" id="checkSay" data-dyn>そろえたものにチェックしてね</p></div>
+    <div class="progress"><div class="bar"><div id="pbar"></div></div><span id="ptext">0 / 0</span></div>
+    <div class="check" id="checklist"></div>
+  </div>
+  <div class="callout"><b>いつものバッグにも少し</b>（0次防災）：出先で被災しても家まで帰れるように、飲み物、おやつ、モバイルバッテリー、ばんそうこうなどを普段から持ち歩くと安心です。</div>
+  <p class="note">チェックはこのスマホに保存されます。</p>
+</section>
+
+<section id="useful">
+  <h2>実際の災害で役立ったもの</h2>
+  <p class="lead">国の報告書、調査、被災した人の声から。</p>
+  <div class="goods">
+    <div class="good"><h3>携帯トイレ・簡易トイレ</h3><p>能登半島地震で、避難生活の初めに困ったことの1位はトイレ（<span class="stat">69.8%</span>）。発災から6時間以内に<span class="stat">88%</span>の人がトイレに行きたくなりました。</p><p class="kid">おむつが外れる前後の子は我慢が難しい。補助便座もあると安心</p><span class="src">日本トイレ研究所の調査（能登町の仮設住宅246世帯）</span></div>
+    <div class="good"><h3>液体ミルク・粉ミルク・哺乳瓶</h3><p>熊本地震ではフィンランドから液体ミルクが届き、配布されました。能登でも必要とされました。</p><p class="kid">液体ミルクは水もお湯もいらない。使い捨ての哺乳瓶も便利</p><span class="src">厚生労働省資料、防災白書（令和6年版）</span></div>
+    <div class="good"><h3>おむつ・おしりふき</h3><p>能登で支援物資として必要とされました。</p><p class="kid">サイズが変わるので年に1回見直す</p><span class="src">防災白書（令和6年版）</span></div>
+    <div class="good"><h3>防寒着・カイロ・毛布</h3><p>能登では寒さが困りごとの4位（<span class="stat">43.4%</span>）。防寒着、暖房、燃料が特に必要とされました。</p><p class="kid">子どもは体が冷えやすい。アルミシートは軽くて便利</p><span class="src">日本トイレ研究所の調査、防災白書</span></div>
+    <div class="good"><h3>カセットコンロとボンベ</h3><p>温かい食事とお湯がつくれます。</p><p class="kid">ミルク用のお湯、離乳食を温めるのに</p><span class="src">被災経験者の声</span></div>
+    <div class="good"><h3>手回し・乾電池式ラジオ</h3><p>能登では停電でテレビ・ラジオの一部が止まり、通信も長く途絶えました。情報源は複数あると安心です。</p><span class="src">防災白書、被災経験者の声</span></div>
+    <div class="good"><h3>モバイルバッテリー・車の充電器</h3><p>連絡と情報収集に欠かせません。</p><span class="src">被災経験者の声</span></div>
+    <div class="good"><h3>ラップ</h3><p>皿に巻けば洗い物が出ません。止血や防寒にも使えます。</p><p class="kid">断水で食器を洗えないときに</p><span class="src">被災経験者の声</span></div>
+    <div class="good"><h3>スリッパ・底の厚い靴</h3><p>地震で割れたガラスでのけがを防ぎます。</p><p class="kid">子どもの靴も枕元に</p><span class="src">被災経験者の声</span></div>
+    <div class="good"><h3>ポリタンク・給水袋</h3><p>給水車の水を受け取るのに使います。能登では断水が数か月続いた地域もありました。</p><p class="kid">子連れで運ぶならリュック型の給水袋が楽</p><span class="src">防災白書、被災経験者の声</span></div>
+    <div class="good"><h3>現金（小銭）</h3><p>停電するとカードや電子マネーが使えません。</p><span class="src">被災経験者の声</span></div>
+    <div class="good"><h3>防犯ブザー</h3><p>避難所での性被害を防ぐために配られました。</p><p class="kid">子どもと女性に持たせる</p><span class="src">防災白書（令和6年版）</span></div>
+    <div class="good"><h3>生理用品・下着の替え</h3><p>能登で支援物資として必要とされました。</p><span class="src">防災白書（令和6年版）</span></div>
+    <div class="good"><h3>弾性ストッキング</h3><p>避難生活や車中泊でのエコノミークラス症候群を防ぎます。</p><p class="kid">妊娠中の人は特に</p><span class="src">防災白書（令和6年版）</span></div>
+    <div class="good"><h3>常備薬（小分け）</h3><p>いつもの薬はすぐには手に入りません。</p><p class="kid">子どもの薬、お薬手帳のコピーも</p><span class="src">被災経験者の声</span></div>
+  </div>
+  <p class="note">「被災経験者の声」は民間調査の自由回答で、順位や割合はありません。</p>
+</section>
+
+<section id="lessons">
+  <h2>岡山の教訓</h2>
+  <p class="lead">2026年11月時点で公開されている資料をもとにまとめています。想定や数字は見直されることがあるので、最新の内容は出典で確かめてください。</p>
+  <div class="lessons">
+    <div class="lgroup">大雨・洪水（平成30年7月豪雨）</div>
+    <div class="lesson okayama"><b>冠水した道は歩かない。用水路が見えなくなる</b><p>岡山市には用水路が約4,000kmあり、7月豪雨では263か所であふれました。2024年には県内で7人が用水路に落ちて亡くなっています。</p><p class="todo">子どもと水の中を歩かない。普段の通園路の用水路を親子で確かめておく</p><span class="src">岡山市の検証報告、KSB</span></div>
+    <div class="lesson okayama"><b>「まわりが逃げていないから大丈夫」と思わない</b><p>約69万人に避難指示が出ましたが、避難場所に来た人は最大3,313人。市も「避難につながらなかった」と振り返っています。</p><p class="todo">家族で決めたタイミング（子連れはレベル3）で動く</p><span class="src">岡山市の検証報告</span></div>
+    <div class="lesson okayama"><b>避難場所が開いているか、調べ方を知っておく</b><p>「どこが開いているかわからない」という問い合わせが多く、避難経路が冠水して行けない例もありました。</p><p class="todo">避難先の候補を2つ以上決め、家族メモに書いておく</p><span class="src">岡山市の検証報告</span></div>
+    <div class="lesson okayama"><b>ご近所の声かけが命を守った</b><p>東区の平島地区では約2,200棟が浸水しましたが、亡くなった人はいませんでした。日頃の備えと近所同士の声かけの効果とされています。</p><p class="todo">ご近所や子育て仲間と「逃げるときは声をかけ合おう」と話しておく</p><span class="src">岡山市の検証報告</span></div>
+    <div class="lesson okayama"><b>浸水するとトイレが流れなくなる</b><p>浄化槽や、下水道が整備されていない地域では、トイレが流れないという相談が多くありました。</p><p class="todo">携帯トイレを備える</p><span class="src">岡山市の検証報告</span></div>
+    <div class="lesson okayama"><b>情報源の1位は緊急速報メール</b><p>次がテレビ、その次が近所の人からの声かけでした。</p><p class="todo">スマホの緊急速報の受信設定を確認する</p><span class="src">岡山市の検証報告</span></div>
+    <div class="lesson okayama"><b>雨がやんでも家に戻らない</b><p>倉敷市真備町では、雨がやんだ後に川が決壊し、家に戻った人が取り残されました。</p><span class="src">真備町岡田地区の防災冊子</span></div>
+    <div class="lesson okayama"><b>自分の土地の危険を知っておく</b><p>真備町で被災した人からは、住んでいる土地の危険を知っていれば、もっと備えられたという声がありました。</p><p class="todo">いつ・どこへ逃げるかを書いた「マイ避難計画」を作る</p><span class="src">KSB、真備町岡田地区の防災冊子</span></div>
+
+    <div class="lgroup">地震（南海トラフ地震の岡山市の想定）</div>
+    <div class="lesson okayama"><b>揺れたら、津波が来る前に高い所へ</b><p>市内は主に震度5強〜6弱の想定で、一部は6強。津波は約2時間50分で到達し、市域の約13%が浸水します。全員がすぐに避難すれば、津波で逃げ遅れて亡くなる人は0人と試算されています。</p><p class="todo">南区など沿岸部は、揺れが収まったらすぐ移動する</p><span class="src">岡山市 南海トラフ巨大地震の被害想定</span></div>
+    <div class="lesson okayama"><b>家具の固定で死傷者を減らせる</b><p>家具を固定している家は約15%。全員が固定すれば、死傷者は約1割減ると試算されています。</p><p class="todo">寝室と子ども部屋に背の高い家具を置かない、または固定する</p><span class="src">岡山市 南海トラフ巨大地震の被害想定</span></div>
+    <div class="lesson okayama"><b>岡山平野は液状化しやすい</b><p>液状化の危険が「極めて高い」地域に約22万7千人が住んでいます。断水は約47万人の想定です。</p><p class="todo">自宅の液状化の危険度を確認し、水と給水袋を備える</p><span class="src">岡山市 南海トラフ巨大地震の被害想定</span></div>
+
+    <div class="lgroup">台風・高潮</div>
+    <div class="lesson okayama"><b>台風と満潮が重なると高潮になる</b><p>2004年の台風16号では満潮と重なり、宇野港で観測史上最高の潮位に。県内で1万1千件以上が浸水しました。</p><p class="todo">台風のときは満潮の時刻も確認。南区の沿岸部は早めに避難する</p><span class="src">気象庁 広島地方気象台</span></div>
+
+    <div class="lgroup">ほかの被災地から</div>
+    <div class="lesson"><p>避難所以外の避難先（ホテル・旅館など）も選べます。能登では2次避難として使われました。</p><span class="src">防災白書（令和6年版）</span></div>
+    <div class="lesson"><p>授乳室やキッズスペースがない避難所もあります。授乳ケープなど、自分で用意できるものは持っていく。</p><span class="src">防災白書（令和6年版）</span></div>
+    <div class="lesson"><p>車のガソリンは半分を切ったら満タンにしておく。</p><span class="src">被災経験者の声</span></div>
+  </div>
+</section>
+
+<section id="nuclear">
+  <h2>近くの原子力発電所</h2>
+  <p class="lead">岡山県は、原発から30km圏（避難や屋内退避を準備する区域）の外にあります。</p>
+  <div class="goods">
+    <div class="good plant">
+      <h3>島根原子力発電所</h3>
+      <p class="plant-meta">島根県松江市・中国電力／岡山市から約<span class="stat">130</span>km</p>
+      <ul class="units"><li><b>1号機</b>廃止措置中</li><li class="run"><b>2号機</b>運転中</li><li><b>3号機</b>建設中</li></ul>
+    </div>
+    <div class="good plant">
+      <h3>伊方発電所</h3>
+      <p class="plant-meta">愛媛県伊方町・四国電力／岡山市から約<span class="stat">200</span>km</p>
+      <ul class="units"><li><b>1号機</b>廃止措置中</li><li><b>2号機</b>廃止措置中</li><li class="run"><b>3号機</b>運転中</li></ul>
+    </div>
+  </div>
+  <p class="note">2026年10月29日時点（原子力規制委員会）。距離は岡山市役所からの直線距離です。最新の状況は下のリンクで確認できます。</p>
+  <div class="callout"><b>原子力事故が起きたら</b>：国・岡山県・市町村の指示に従います。屋内にとどまるよう指示が出たら、窓を閉め、換気扇とエアコンの外気の取り入れを止めます。外から戻ったら手と顔を洗い、服を着替えます。</div>
+  <h3>状況を確認する<span class="online-only">（ネット接続が必要）</span></h3>
+  <div class="links">
+    <a href="https://www.nra.go.jp/jimusho/operation_status.html" target="_blank" rel="noopener noreferrer"><strong>原子力規制委員会｜発電所の運転状況</strong><small>全国の原発の運転・停止の状況</small></a>
+    <a href="http://rms.pref.okayama.jp/" target="_blank" rel="noopener noreferrer"><strong>岡山県｜環境放射線モニタリング</strong><small>岡山市など県内の空間放射線量</small></a>
+    <a href="https://www.energia.co.jp/atom/shimane_unten.html" target="_blank" rel="noopener noreferrer"><strong>中国電力｜島根原子力発電所の運転状況</strong><small>発電出力や敷地境界の放射線量もリアルタイムで公開</small></a>
+  </div>
+</section>
+
+<section id="offline">
+  <h2>停電・通信障害のとき</h2>
+  <div class="box">
+    <ul class="tips">
+      <li><b>ラジオ</b>が最も確実。乾電池式・手回し式を用意</li>
+      <li>公衆Wi-Fi <b>00000JAPAN</b>（ゼロ×5）が無料開放されることがあります。暗号化されないので個人情報の入力は避ける</li>
+      <li>画面を暗くし、動画は見ないで電池を節約</li>
+      <li>通話はつながりにくいので、連絡はメッセージで短く</li>
+    </ul>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>安否確認</h2>
+  <div class="box">
+    <p><b>災害用伝言ダイヤル 171</b>（大規模災害時に開設）</p>
+    <div class="dial">
+      <div><b>171→1</b><span>録音（自分の番号を入力）</span></div>
+      <div><b>171→2</b><span>再生（相手の番号を入力）</span></div>
+    </div>
+    <p class="note">毎月1日・15日などに体験利用できます。保育園・幼稚園・学校の引き渡しルールも確認しておきましょう。</p>
+  </div>
+  <div class="links" style="margin-top:8px">
+    <a href="https://www.web171.jp/" target="_blank" rel="noopener noreferrer"><strong>web171（災害用伝言板）</strong><small>ネットで文字の伝言を登録・確認</small></a>
+  </div>
+</section>
+
+<section id="memo">
+  <h2>家族の連絡メモ</h2>
+  <div class="box">
+    <h3 class="lk-title">かぎなしメモ</h3>
+    <label for="memoText" class="note" style="display:block;margin:0 0 6px">避難先や集合場所など、見られても困らないことを書いておきましょう。圏外でも見られます</label>
+    <textarea id="memoText" placeholder="例）&#10;洪水のときの避難先：○○小学校／実家（北区）&#10;地震のときの集合場所：近所の公園&#10;保育園のお迎えルール：&#10;かかりつけの小児科：&#10;171で使う番号："></textarea>
+    <p class="note" id="memoStatus" data-dyn>このスマホに保存されます。</p>
+  </div>
+  <div class="box lock-box" id="lockMemo" data-i18n-skip></div>
+</section>
+
+<div class="bye"><span class="momo" data-face="smile"></span><p class="bubble left">ときどき見なおしてね。<br>おうちの人とも話してみよう！</p></div>
+
+<footer>
+  <p class="foot-note">情報は市町村・岡山県・気象庁の公式発表が優先です。警報・注意報は気象庁の防災情報を自動で取得しています。緊急通報は 消防・救急 119／警察 110。</p>
+  <p class="foot-note">このアプリの情報は、正確さに努めていますが、内容を保証するものではありません。気象庁・国土地理院・P2P地震情報も、情報の正確さを保証していません。避難の判断は、市町村・岡山県・気象庁の公式発表をもとにしてください。</p>
+  <p class="foot-src">データの提供元</p>
+  <ul class="credits">
+    <li>警報・注意報：<a href="https://www.jma.go.jp/bosai/" target="_blank" rel="noopener noreferrer">気象庁</a>の防災情報を利用しています。</li>
+    <li>緊急地震速報：<a href="https://www.p2pquake.net/" target="_blank" rel="noopener noreferrer">P2P地震情報</a>を通して受け取る、気象庁の情報を利用しています。</li>
+    <li>地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル</a>（国土地理院）を利用しています。洪水の浸水想定は「重ねるハザードマップ」の地理院タイルです。</li>
+    <li>避難場所：国土地理院「指定緊急避難場所データ」を加工して作成しています。</li>
+  </ul>
+  <p class="foot-src" style="margin-top:10px">出典</p>
+  <p class="foot-note">教訓や被害想定などの内容は、2026年11月時点で公開されている資料をもとにしています。</p>
+  <ul>
+    <li><a href="https://www.city.okayama.jp/kurashi/0000011520.html" target="_blank" rel="noopener noreferrer">岡山市「避難場所開設状況・各種防災情報」</a></li>
+    <li><a href="https://www.city.okayama.jp/kurashi/cmsfiles/contents/0000011/11610/000366118.pdf" target="_blank" rel="noopener noreferrer">岡山市「平成30年7月豪雨災害を教訓とした災害初期対応等の見直し」</a></li>
+    <li><a href="https://www.city.okayama.jp/kurashi/cmsfiles/contents/0000011/11574/000256983.pdf" target="_blank" rel="noopener noreferrer">岡山市「南海トラフ巨大地震の被害想定」</a></li>
+    <li><a href="https://news.ksb.co.jp/article/15854857" target="_blank" rel="noopener noreferrer">KSB 用水路の転落事故に注意</a></li>
+    <li><a href="https://www.data.jma.go.jp/hiroshima/siryo/jirei_200408_T16.pdf" target="_blank" rel="noopener noreferrer">気象庁 平成16年台風第16号の事例</a></li>
+    <li><a href="https://www.nra.go.jp/jimusho/operation_status.html" target="_blank" rel="noopener noreferrer">原子力規制委員会「発電所の現在の運転状況」</a></li>
+    <li><a href="https://www.pref.okayama.jp/site/712/detail-113394.html" target="_blank" rel="noopener noreferrer">岡山県環境保健センター「環境分野のモニタリングデータ」</a></li>
+    <li><a href="https://www.pref.okayama.jp/site/2694/1037001.html" target="_blank" rel="noopener noreferrer">岡山県「もしも」のために今できること</a></li>
+    <li><a href="https://www.bousai.go.jp/kaigirep/hakusho/pdf/r6_tokushu2_2.pdf" target="_blank" rel="noopener noreferrer">内閣府 令和6年版 防災白書 特集2</a></li>
+    <li><a href="https://www.toilet.or.jp/wp/wp-content/uploads/2025/11/bosaitoiletsurvey_noto2025.pdf" target="_blank" rel="noopener noreferrer">日本トイレ研究所 能登町のトイレ事情調査</a></li>
+    <li><a href="https://www.mhlw.go.jp/content/10905000/001742438.pdf" target="_blank" rel="noopener noreferrer">厚生労働省 災害時の栄養・食生活支援の資料</a></li>
+    <li><a href="https://serai.jp/living/334381" target="_blank" rel="noopener noreferrer">サライ.jp 被災経験者の声</a></li>
+    <li><a href="https://www.kobe-np.co.jp/rentoku/2018nishinihon/202007/sp/0013492039.shtml?pg=amp" target="_blank" rel="noopener noreferrer">神戸新聞 真備町岡田地区の防災冊子</a></li>
+    <li><a href="https://www.city.okayama.jp/kurashi/0000012055.html" target="_blank" rel="noopener noreferrer">岡山市「帰宅困難者対策について」</a></li>
+    <li><a href="https://saigainetokayama.org/2024/02/earthquake-disaster-recovery-roadmap/" target="_blank" rel="noopener noreferrer">災害支援ネットワークおかやま「復旧ロードマップ（地震編）」</a></li>
+    <li><a href="https://news.ksb.co.jp/article/15331931" target="_blank" rel="noopener noreferrer">KSB 西日本豪雨の被災者が語る教訓</a></li>
+  </ul>
+</footer>
+</main>
+
+<div class="quake" id="quake" role="alertdialog" aria-modal="true" aria-labelledby="quakeTitle" data-i18n-skip hidden>
+  <div class="quake-inner" id="quakeBody"></div>
+</div>
+<p class="quake-toast" id="quakeToast" role="status" data-i18n-skip hidden></p>
+
+<script src="i18n-en.js"></script>
+<script src="i18n-en-pack.js"></script>
+<script src="i18n-zh.js"></script>
+<script src="i18n-ko.js"></script>
+<script src="i18n-vi.js"></script>
+<script src="i18n.js"></script>
+<script src="momo.js"></script>
+<script src="munis.js"></script>
+<script src="warnings.js"></script>
+<script src="shelters-lib.js"></script>
+<script src="pack.js"></script>
+<script src="quake.js"></script>
+<script src="hazard.js"></script>
+<script src="city-ui.js"></script>
+<script src="kokoroe.js"></script>
+<script src="mode.js"></script>
+<script src="lock.js"></script>
+<div id="cityPick" class="city-pick" hidden data-i18n-skip></div>
+<script src="app.js"></script>
+<script>
+// オフラインで開けるようにする（サービスワーカー）
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
