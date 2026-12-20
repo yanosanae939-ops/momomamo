@@ -130,13 +130,14 @@
         '<ul class="fs-points"><li>' + esc(L("メモはこのスマホで暗号化してから送ります。サーバーには読めない形でしか置かれず、運営者にも読めません。", "The memo is encrypted on this phone before it's sent. The server only stores it in unreadable form; even the app's operator can't read it.")) + "</li><li>" +
         esc(L("読めるのは、招待リンクを受け取った家族だけです。", "Only family members who receive the invite link can read it.")) + "</li><li>" +
         esc(L("かぎ付きメモ（アレルギーや持病など）は共有しません。", "The locked memo (allergies, conditions, etc.) is never shared.")) + "</li></ul>" +
+        '<p class="lk-warn">' + esc(L("招待リンクは家族だけに送ってください。リンクを知っている人はメモを読めるので、SNSには貼らないでください。", "Send the invite link only to your family. Anyone with the link can read the memo, so don't post it on social media.")) + "</p>" +
         '<button type="button" class="btn" id="fsStart">' + esc(L("家族と共有をはじめる", "Start sharing with family")) + "</button>";
     } else if (view === "invite") {
       h += "<p>" + esc(L("この招待リンクを、家族にだけ送ってください。家族がリンクを開いて「加わる」を押すと、同じメモを見られるようになります。", "Send this invite link only to your family. When they open it and tap Join, they'll see the same memo.")) + "</p>" +
         '<input class="fs-link" id="fsLink" readonly value="' + esc(inviteLink()) + '" aria-label="' + esc(L("招待リンク", "Invite link")) + '">' +
         '<div class="lk-row">' + (navigator.share ? '<button type="button" class="btn" id="fsShare">' + esc(L("LINEなどで送る", "Send via LINE, etc.")) + "</button>" : "") +
         '<button type="button" class="btn" id="fsCopy">' + esc(L("コピー", "Copy")) + '</button><button type="button" class="lk-link" id="fsBack">' + esc(L("閉じる", "Close")) + "</button></div>" +
-        '<p class="lk-warn">' + esc(L("このリンクを知っている人は、だれでもメモを読めます。SNSなど、家族以外が見る場所には貼らないでください。", "Anyone with this link can read the memo. Don't post it anywhere people outside your family can see, such as social media.")) + "</p>";
+        '<p class="lk-warn">' + esc(L("招待リンクは家族だけに送ってください。リンクを知っている人はメモを読めるので、SNSには貼らないでください。", "Send the invite link only to your family. Anyone with the link can read the memo, so don't post it on social media.")) + "</p>";
     } else if (view === "leave") {
       h += "<p>" + esc(L("共有をどうやめますか？", "How do you want to stop sharing?")) + "</p>" +
         '<button type="button" class="lk-link" id="fsLeaveMe">' + esc(L("このスマホだけ共有をやめる（家族はそのまま）", "Stop on this phone only (family keeps sharing)")) + "</button>" +
@@ -146,6 +147,7 @@
       h += '<p class="fs-on"><span class="saved">' + esc(L("家族と共有中", "Sharing with family")) + "</span> " +
         esc(lastSync ? L("最後にそろえた時刻：{t}", "Last synced: {t}", { t: fmt(lastSync) }) : L("まだそろえていません", "Not synced yet")) + "</p>" +
         '<p class="note">' + esc(L("書きかえると、少しして家族のスマホにも届きます。電波がないときは、電波が戻ってから送ります。", "Edits reach your family's phones shortly. Without a signal, they're sent when the signal returns.")) + "</p>" +
+        '<p class="lk-warn">' + esc(L("招待リンクは家族だけに送ってください。リンクを知っている人はメモを読めるので、SNSには貼らないでください。", "Send the invite link only to your family. Anyone with the link can read the memo, so don't post it on social media.")) + "</p>" +
         '<div class="lk-row"><button type="button" class="btn" id="fsSync">' + esc(L("いま家族とそろえる", "Sync now")) + '</button><button type="button" class="lk-link" id="fsInvite">' + esc(L("招待リンクを表示", "Show invite link")) + '</button><button type="button" class="lk-link" id="fsLeave">' + esc(L("共有をやめる", "Stop sharing")) + "</button></div>";
     }
     if (lastErr) h += '<p class="lk-msg bad">' + esc(lastErr) + "</p>";

@@ -6,6 +6,7 @@ var TILES = "momomamo-tiles"; // 保存した地図。版が変わっても残�
 var FILES = [
   "./",
   "index.html",
+  "privacy.html",
   "style.css",
   "manifest.webmanifest",
   "i18n-en.js",
