@@ -3,8 +3,10 @@ name: 公開と警報データの更新
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "*/15 * * * *"
+  # 公開を止めている間は、15分ごとの自動更新も止めておく（Privateでは無料の実行時間に上限があるため）
+  # 再開するときは、次の2行の先頭の「# 」を消す
+  # schedule:
+  #   - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
