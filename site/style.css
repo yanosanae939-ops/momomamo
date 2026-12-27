@@ -509,3 +509,6 @@ html.auth-locked body{overflow:auto}
 .ag-foot{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.5}
 .account{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 .account .lk-link{padding:0}
+/* 関係者向けの見本 */
+.preview-note{display:none}
+html.preview .preview-note{display:block;margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#e8f1fa;color:#1d3a57;border:2px solid #2f5d8a;font-size:.88rem;font-weight:700;line-height:1.6}

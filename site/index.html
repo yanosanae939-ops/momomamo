@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="ももまも">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="style.css">
-<script>try{if(!localStorage.getItem('momomamo-auth')&&!/access_token=/.test(location.hash))document.documentElement.classList.add('auth-locked')}catch(e){}</script>
+<script>try{if(/[?&]view=preview\b/.test(location.search))document.documentElement.classList.add('preview');else if(!localStorage.getItem('momomamo-auth')&&!/access_token=/.test(location.hash))document.documentElement.classList.add('auth-locked')}catch(e){}</script>
 </head>
 <body>
 
@@ -48,6 +48,7 @@
 </div></nav>
 
 <main class="wrap">
+<p class="preview-note" id="previewNote">関係者向けの見本です。ログインなしで見られます（家族との共有など、アカウントが必要な機能は使えません）。</p>
 <div class="mode-box" id="modeBox" data-i18n-skip aria-live="polite"></div>
 
 <section id="warn">

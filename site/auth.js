@@ -36,7 +36,9 @@
   }
 
   // ---------- 画面のロック ----------
-  function locked() { return !sess; }
+  // 見本（関係者向け）：URLに ?view=preview があるときはログインなしで見せる
+  var PREVIEW = /[?&]view=preview\b/.test(location.search);
+  function locked() { return !sess && !PREVIEW; }
   function applyLock() {
     var html = document.documentElement;
     if (locked()) { html.classList.add("auth-locked"); draw(); }
