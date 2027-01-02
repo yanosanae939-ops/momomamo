@@ -182,7 +182,7 @@
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
     // 1) 公開サイトに5分ごとに用意される data/warnings.json（同じサイト内なので確実に読める）
-    // 2) それが無い・2時間以上古いときは、気象庁のデータを直接読む
+    // 2) それが無い・20分以上古いときは、気象庁のデータを直接読む（GitHubの定期実行は数時間あくことがあるため）
     function get(url) {
       return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), ctrl ? { signal: ctrl.signal, cache: "no-store" } : {})
         .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
@@ -194,7 +194,7 @@
         });
     }
     var urls = OkayamaWarnings.URLS;
-    var STALE = 2 * 60 * 60 * 1000;
+    var STALE = 20 * 60 * 1000;
     get(urls[0])
       .then(function (s) {
         if (Date.now() - new Date(s.fetchedAt).getTime() < STALE) return s;
