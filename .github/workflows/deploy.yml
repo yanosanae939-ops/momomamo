@@ -3,9 +3,9 @@ name: 公開と警報データの更新
 on:
   push:
     branches: [main]
-  # 15分ごとに警報データを更新（Privateにする場合は、無料の実行時間に上限があるので止める）
+  # 5分ごとに警報データを更新（GitHubの混み具合で遅れることがある。Privateにする場合は、無料の実行時間に上限があるので止める）
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:

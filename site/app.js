@@ -181,7 +181,7 @@
     busy = true; wbtn.disabled = true; wbtn.textContent = L("更新中…", "Updating…");
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
-    // 1) 公開サイトに15分ごとに用意される data/warnings.json（同じサイト内なので確実に読める）
+    // 1) 公開サイトに5分ごとに用意される data/warnings.json（同じサイト内なので確実に読める）
     // 2) それが無い・2時間以上古いときは、気象庁のデータを直接読む
     function get(url) {
       return fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), ctrl ? { signal: ctrl.signal, cache: "no-store" } : {})
@@ -229,7 +229,7 @@
     if (saved) { last = { saved: saved, fromCache: true, msg: navigator.onLine === false ? "cache" : "init" }; redrawWarnings(); }
     fetchWarnings();
   });
-  setInterval(function () { if (!document.hidden) fetchWarnings(); }, 30 * 60 * 1000);
+  setInterval(function () { if (!document.hidden) fetchWarnings(); }, 5 * 60 * 1000);
   // アプリに戻ってきたときにも更新
   if (AppPlugin && AppPlugin.addListener) {
     AppPlugin.addListener("appStateChange", function (s) { if (s.isActive) { showNet(); fetchWarnings(); } });
